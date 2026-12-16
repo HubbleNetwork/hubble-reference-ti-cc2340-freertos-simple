@@ -30,13 +30,13 @@ jobs:
           KEY=$(jq -r '.inputs.device_key' "$GITHUB_EVENT_PATH")
           echo "::add-mask::$KEY"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           submodules: recursive
 
       - name: Cache TI tools
         id: cache-ti-tools
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: /opt/ti
           key: ti-tools-ticlang-${{ env.TICLANG_VERSION }}-sysconfig-${{ env.SYSCONFIG_VERSION }}
@@ -71,7 +71,7 @@ jobs:
 
       - name: Cache SDK libraries
         id: cache-sdk-libs
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: simplelink-lowpower-f3-sdk/source/**/lib
           key: sdk-libs-ticlang-${{ env.TICLANG_VERSION }}-${{ hashFiles('simplelink-lowpower-f3-sdk/source/CMakeLists.txt', 'simplelink-lowpower-f3-sdk/CMakeLists.txt') }}
@@ -97,7 +97,7 @@ jobs:
         run: make BOARD=${{ matrix.board }} size
 
       - name: Upload firmware artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: firmware-${{ matrix.board }}
           path: |
